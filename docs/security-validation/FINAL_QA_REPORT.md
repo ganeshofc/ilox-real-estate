@@ -32,3 +32,11 @@
 
 ## Bugs fixed this run (with regression tests)
 Cron GET for Vercel Cron + timing-safe secret; CRON_SECRET removed from client-imported env; anon enquiry live path + visibility check; local-mode tenant leaks (media delete, leads/history); media kind whitelist + access-check-before-upload; PostgREST search injection sanitization; auth callback open-redirect; dashboard force-dynamic; expiry boundary alignment; 4 security-test expectation fixes.
+
+## Addendum 2026-12-27 — migration 0007 + live deployment
+- Migration `0007_security_hardening_storage.sql`: F1/F2 owner integrity triggers+policies+column revokes (properties/social_accounts/social_media/property_media), F3 is_verified protection (org+property), F6 reporter identity policy+trigger, private `property-media` bucket (25MB, image/video MIME) + 4 owner-folder object policies.
+- Local PG re-run: consolidated 0004-0006 + 0007 (twice, idempotent) exit 0; H1-H6 24 PASS; new `migration_0007_security.sql` 14 PASS, 0 FAIL; residue 0.
+- App: typecheck/lint/build PASS, unit 37/37, e2e 4/4; demo-mode banner on home/search when live DB not connected.
+- Pushed 119 text files to ganeshofc/ilox-real-estate @ 79b95a3 (repo currently PUBLIC, zero secrets/.env excluded, qa-reports excluded — make private).
+- Vercel production READY: https://ilox-real-estate.vercel.app (home/search/login 200, demo banner visible). No production DB SQL run.
+- Still needed for full production: real Supabase project (apply 0004-0007, set URL/anon/service keys + live flags in Vercel, re-test Auth/Storage/Instagram).
